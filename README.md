@@ -1,6 +1,12 @@
 # LHDN Tax Relief Helper: a Claude skill for Malaysian taxpayers
 
-A free Claude skill that helps Malaysian residents who file **Form BE** to:
+A free Claude skill that helps Malaysian tax residents to manage their personal income tax:
+
+- **employees** (Form BE)
+- **freelancers, the self-employed and sole proprietors** (Form B): business expenses, capital allowances, CP500 instalments
+- **landlords**: rental income and allowable expenses
+
+It helps you to:
 
 - **check the latest LHDN reliefs** each year (it looks them up every time, so it isn't stuck on one year's rules)
 - **sort and name receipts** in Google Drive, by year and by category
@@ -33,6 +39,17 @@ At the start of each year, paste your main folder link and say *"set up YA2027"*
 - creates a new `YA<year>` folder and summary sheet inside your main folder
 - carries recurring items over as reminders
 
+## Who it's for
+
+| | Supported |
+|---|---|
+| Employees (Form BE) | ✅ |
+| Freelancers / self-employed / sole proprietors (Form B) | ✅ Organising and estimating. Use a tax agent for complex businesses |
+| Landlords (rental income) | ✅ |
+| Families, joint or separate assessment, OKU | ✅ |
+| Non-residents | ❌ No personal reliefs (flat rate) |
+| Companies / partnerships (Form C / P) | ❌ Only the individual partner's side |
+
 ## Privacy
 
 - Your receipts and the sheet stay in **your own Google Drive**.
@@ -52,7 +69,9 @@ lhdn-tax-relief/
     ├── onboarding.md           # first-time setup steps
     ├── relief-rules.md         # relief checklist + common traps (yearly snapshot)
     ├── tax-rates.md            # resident tax rates snapshot + how to calculate
-    └── sheet-template.md       # Google Sheet layout and formulas
+    ├── sheet-template.md       # Google Sheet layout and formulas
+    ├── business-income-form-b.md  # Form B: freelancers / self-employed
+    └── rental-income.md        # rental income
 ```
 
 Contributions are welcome, especially updates after each Budget.

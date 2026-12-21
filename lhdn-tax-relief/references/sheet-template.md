@@ -1,6 +1,6 @@
 # Summary Google Sheet: `YA<year> Tax Summary`
 
-The sheet has three tabs. Keep it plain: bold headers, light fill on header rows, thin borders, number format `#,##0.00`, and frozen header rows. Write formulas with the Sheets formulas tool (or USER_ENTERED), never as plain values.
+The sheet has three tabs, plus `4 Business` for Form B filers (`business-income-form-b.md`) and `5 Rental` for landlords (`rental-income.md`), added only when needed. Keep it plain: bold headers, light fill on header rows, thin borders, number format `#,##0.00`, and frozen header rows. Write formulas with the Sheets formulas tool (or USER_ENTERED), never as plain values.
 
 Row numbers below assume the layout shown. Change the formula ranges if there are more or fewer relief rows.
 

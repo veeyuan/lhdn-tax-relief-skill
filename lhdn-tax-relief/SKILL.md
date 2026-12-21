@@ -1,11 +1,11 @@
 ---
 name: lhdn-tax-relief
-description: Malaysian personal income tax (LHDN / Hasil) helper for any year of assessment. It organises receipts into a Google Drive folder per year, checks each receipt against the current year's LHDN relief rules, keeps a Google Sheet that tracks relief caps, amount used and room left, estimates the tax bracket, refund or balance due, and suggests what can still be claimed before 31 December. Use it whenever someone in Malaysia talks about tax relief, pelepasan cukai, potongan cukai, 扣税, 报税, 税务减免, e-Filing, Form BE, EA form, PCB/MTD, LHDN or Hasil receipts, asks whether a purchase (books, phone, laptop, gym, sports equipment, insurance, medical check-up, PRS, SSPN, childcare and so on) can be claimed, or wants to sort receipts, payslips or bills for tax. Use it even if they never say "LHDN", for example "can I claim my gym membership?" or "how much tax will I pay this year?" from a Malaysian user.
+description: Malaysian personal income tax (LHDN / Hasil) helper for any year of assessment. It organises receipts into a Google Drive folder per year, checks each receipt against the current year's LHDN relief rules, keeps a Google Sheet that tracks relief caps, amount used and room left, estimates the tax bracket, refund or balance due, and suggests what can still be claimed before 31 December. Use it whenever someone in Malaysia talks about tax relief, pelepasan cukai, potongan cukai, 扣税, 报税, 税务减免, e-Filing, Form BE, EA form, PCB/MTD, LHDN or Hasil receipts, asks whether a purchase (books, phone, laptop, gym, sports equipment, insurance, medical check-up, PRS, SSPN, childcare and so on) can be claimed, or wants to sort receipts, payslips or bills for tax. Also covers freelancers, the self-employed and sole proprietors filing Form B (business expenses, capital allowances, CP500 instalments) and landlords with rental income (sewa, 租金, allowable rental expenses such as loan interest, assessment and quit rent, repairs). Use it even if they never say "LHDN", for example "can I claim my gym membership?" or "how much tax will I pay this year?" from a Malaysian user.
 ---
 
 # LHDN Tax Relief Helper (Malaysia)
 
-This skill helps a Malaysian tax resident who files Form BE (employment income, no business) to:
+This skill helps a Malaysian tax resident individual (an employee filing Form BE, or a freelancer or self-employed person filing Form B, with or without rental income) to:
 
 1. Learn the **current** year's reliefs from official sources.
 2. Set up a Google Drive folder that they can reuse every year.
@@ -15,7 +15,18 @@ This skill helps a Malaysian tax resident who files Form BE (employment income, 
 
 The person may be using Claude for the first time. Explain things in plain words and in their language: Bahasa Melayu, Chinese, English or a mix, following whatever they write. Keep folder and file names in English so they stay consistent and searchable.
 
-This is not professional tax advice. Say so once, briefly, near the start, and suggest LHDN or a tax agent for complex cases (business income, foreign income, non-residents, property sales).
+This is not professional tax advice. Say so once, briefly, near the start, and suggest LHDN or a tax agent for complex cases (larger or complicated businesses, foreign income, non-residents, property sales).
+
+### Which kind of taxpayer?
+
+Find out early, in one short question if it isn't already clear:
+- **Salary only:** the main workflow below covers everything.
+- **Business or freelance income** (Form B): also read `references/business-income-form-b.md`. It covers allowable expenses, capital allowances, losses, CP500 instalments and the extra folders and sheet tab.
+- **Rental income:** also read `references/rental-income.md`. It covers allowable expenses, the difference between ordinary rental and a business, joint ownership, and the extra folders and sheet tab.
+- **Non-resident** (in Malaysia fewer than 182 days in the year, as a rule): personal reliefs don't apply, and a flat rate is used. Say so and point them to LHDN.
+- **Company or partnership return** (Form C / P): outside this skill. Help only with the individual's own side.
+
+Personal reliefs (Steps 2 to 4) apply to everyone who is resident, whatever their income type.
 
 ---
 
@@ -58,6 +69,10 @@ LHDN/                               (main folder: created by the person, link gi
 │   ├── 03 Insurance/
 │   ├── 04 Medical/
 │   ├── ...                         (one folder per relief that is actually used)
+│   ├── 20 Business Income/         (Form B only, see business-income-form-b.md)
+│   ├── 21 Business Expenses/
+│   ├── 22 Business Assets/
+│   ├── 30 Rental - <ShortName>/    (one per let property, see rental-income.md)
 │   └── 99 Not Claimable or To Check/
 └── YA2027/
     └── ...
@@ -109,12 +124,13 @@ Ask for, or find with the person's permission, the following:
 - monthly payslips, or the EA form once it is out (gross pay, bonus, allowances, employee EPF, SOCSO, EIS, PCB)
 - marital status and filing choice (separate or joint), and children with their ages and whether they are studying
 - insurance premium statements (insurers issue a yearly "premium paid" statement or e-invoice that splits life, medical and riders)
-- other income: rental, side jobs, freelance work
+- other income: business or freelance income (see `references/business-income-form-b.md`) and rental (see `references/rental-income.md`)
+- for Form B filers: CP500 instalments paid, and any losses or capital allowances carried forward from last year's return
 
 Then:
-1. Add up the year's employment income. Estimate the remaining months from a recent payslip and label them as estimates. Treat allowances and benefits the law exempts (such as medical reimbursements) as exempt, and note that the EA form will confirm.
+1. Add up the year's employment income, plus net business income and net rental income worked out on their own tabs. Estimate the remaining months from a recent payslip and label them as estimates. Treat allowances and benefits the law exempts (such as medical reimbursements) as exempt, and note that the EA form will confirm.
 2. Fill in the relief rows. EPF, SOCSO and EIS come from payslips. Allocate insurance riders the way that gives the most relief within the caps (see `references/relief-rules.md`).
-3. Calculate chargeable income, tax by bracket, rebates, and PCB already paid, to get the estimated refund or balance due.
+3. Calculate chargeable income, tax by bracket, rebates, and PCB and CP500 instalments already paid, to get the estimated refund or balance due.
 4. Report the **marginal rate** and **how far chargeable income is from the next bracket boundary**, in both directions. The tax rate is progressive: crossing a boundary taxes only the amount above it at the higher rate, never the whole income. Explain this, because people often fear "jumping" a bracket.
 5. Show what could move the result, such as a missing document, an EA form that differs from the payslips, or a year-end bonus, as a small scenario table when it helps.
 
@@ -129,6 +145,10 @@ Rank suggestions in this order and explain why:
 1. **Free wins:** documents for money already spent, such as invoices from a gym, an insurer's statement, an e-invoice request, or a relief they forgot (for example SOCSO or EIS, or the insurance split).
 2. **Money that stays theirs:** PRS, and SSPN only if they have a child account and the current rules allow it. Mention the lock-in and penalty terms.
 3. **Spending they already planned:** devices, books, a medical check-up, courses, sports equipment, eligible tourism tickets, and so on. Pull it forward into this year if it fits under a cap.
+
+For **Form B** filers, also check: business expenses still missing receipts, assets bought for the business (capital allowances; for small-value assets, timing matters), the business-use share of the phone, internet and car, and whether the CP500 instalments are far off, in which case they can revise with CP502 by LHDN's deadline. Business spending is not "free" either: buy only what the business needs.
+
+For **landlords**, check: the bank's loan interest statement, assessment and quit rent receipts, insurance, and repair receipts. Repairs done before 31 December fall into this year; improvements don't count at all.
 
 Always show what they save as **relief × marginal rate**, and remind them that spending RM1,000 to save RM190 still costs RM810. Don't push extra spending just for the tax. Point out any buffer above or below a bracket boundary.
 
@@ -148,7 +168,7 @@ Always show what they save as **relief × marginal rate**, and remind them that 
 People share sensitive data here: IC numbers, salaries, bank accounts and addresses.
 
 - Use it only for this task. Don't put it in web searches, URLs or any external request.
-- Don't copy IC numbers, bank account numbers or full addresses into the summary sheet or file names. Amounts, dates, merchants and policy or bill numbers (when needed to request documents) are enough.
+- Don't copy IC numbers, bank account numbers or full addresses into the summary sheet or file names. Refer to rental properties by a short nickname, and to clients by name only where needed. Amounts, dates, merchants and policy or bill numbers (when needed to request documents) are enough.
 - Before reading their Gmail, say what you will search for, and keep the search narrow (a sender, a subject, the year).
 - If they ask to share the sheet or folder, remind them that it contains salary data.
 
@@ -160,3 +180,5 @@ People share sensitive data here: IC numbers, salaries, bank accounts and addres
 - `references/relief-rules.md`: snapshot of reliefs with eligibility notes and common traps. Verify it each year.
 - `references/tax-rates.md`: snapshot of resident rates and a worked example. Verify it each year.
 - `references/sheet-template.md`: layout and formulas of the three-tab summary sheet
+- `references/business-income-form-b.md`: Form B, freelancers and the self-employed (expenses, capital allowances, losses, instalments, extra tab `4 Business`)
+- `references/rental-income.md`: rental income (allowable expenses, s4(d) vs business, joint ownership, extra tab `5 Rental`)
