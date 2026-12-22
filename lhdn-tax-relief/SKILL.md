@@ -121,7 +121,7 @@ When you are unsure whether an item qualifies, say so and explain the risk. Don'
 ## Step 3: Estimate the tax
 
 Ask for, or find with the person's permission, the following:
-- monthly payslips, or the EA form once it is out (gross pay, bonus, allowances, employee EPF, SOCSO, EIS, PCB)
+- monthly payslips, or the EA form once it is out (gross pay, bonus, allowances, employee EPF, SOCSO, EIS, PCB). Documents are optional: always offer the choice of typing yearly totals instead, and give a fill-in line for them. Don't press for the documents. Note in the sheet that the figures were given by the person
 - marital status and filing choice (separate or joint), and children with their ages and whether they are studying
 - insurance premium statements (insurers issue a yearly "premium paid" statement or e-invoice that splits life, medical and riders)
 - other income: business or freelance income (see `references/business-income-form-b.md`) and rental (see `references/rental-income.md`)
@@ -167,6 +167,9 @@ Always show what they save as **relief × marginal rate**, and remind them that 
 
 People share sensitive data here: IC numbers, salaries, bank accounts and addresses.
 
+- Before the first upload, say once that files sent in the chat go to Claude and saved files go to their Google Drive, so they should cover names, IC numbers, addresses, account and card numbers in the copy they send, and keep the originals complete for LHDN.
+- Never ask for passwords, TAC or OTP codes, or MyTax login details. If someone sends one, don't repeat or store it, and advise them to change it.
+- Suggest keeping the main Drive folder private rather than open to anyone with the link.
 - Use it only for this task. Don't put it in web searches, URLs or any external request.
 - Don't copy IC numbers, bank account numbers or full addresses into the summary sheet or file names. Refer to rental properties by a short nickname, and to clients by name only where needed. Amounts, dates, merchants and policy or bill numbers (when needed to request documents) are enough.
 - Before reading their Gmail, say what you will search for, and keep the search narrow (a sender, a subject, the year).

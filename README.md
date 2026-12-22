@@ -22,7 +22,9 @@ It works in English, Bahasa Melayu and Chinese. It isn't professional tax advice
 ## Install (5 minutes, no coding)
 
 1. Download **[`lhdn-tax-relief.skill`](lhdn-tax-relief.skill)** (click the file, then the download button).
-2. Open **claude.ai** (or the Claude desktop or mobile app) → **Settings → Capabilities / Skills** → **Upload skill**, and choose the file. On a team or enterprise plan, your admin may need to allow skills.
+2. Open **claude.ai** in a browser or the Claude desktop app. A computer is easiest for this first setup.
+   - In **Settings → Capabilities**, turn on **Code execution and file creation** (it may be called **Create and edit files**). Skills don't work without it.
+   - Find **Skills** in the settings or customize menu, choose to upload a skill, and pick the file. Menu names change from time to time. On a team or enterprise plan, your admin may need to allow skills.
 3. In **Settings → Connectors**, connect **Google Drive** (skip this if it's already connected). Gmail is optional: it lets Claude find e-bills and invoices in your email.
 4. In your Google Drive, **create your own main folder** (for example `LHDN`) where you want your tax records kept, and copy its link (right-click → Share → Copy link).
 5. Start a new chat, paste the folder link and type, for example:
@@ -50,15 +52,35 @@ At the start of each year, paste your main folder link and say *"set up YA2027"*
 | Non-residents | ❌ No personal reliefs (flat rate) |
 | Companies / partnerships (Form C / P) | ❌ Only the individual partner's side |
 
-## Privacy
+## Common questions
 
-- Your receipts and the sheet stay in **your own Google Drive**.
-- The skill tells Claude not to put IC numbers, bank account numbers or addresses into file names or the sheet, and never into web searches.
-- The skill contains no one's personal data.
+**Do I need a paid Claude plan?** Try the free plan first. Claude's Help Center says free accounts can upload skills and connect Google Drive, but usage is limited, so send receipts a few at a time.
+
+**Can I use my phone?** Do the first setup on a computer. After that, you can take photos of receipts and send them from your phone.
+
+**Do I have to upload my payslips?** No. Add up the numbers yourself and type only the totals:
+
+> My income this year: salary RM__, bonus RM__, EPF RM__, SOCSO + EIS RM__, PCB RM__. Single, no children. Estimate my tax.
+
+## Privacy and data safety: please read
+
+Anything you send is uploaded to **Claude**, and files you ask it to save go to **your Google Drive**. No online service is free of the risk of a leak, so share only what is needed.
+
+- **Cover personal details** in the copy you send: name, IC number, address, bank account and card numbers. Keep the **original receipts complete** for 7 years, because LHDN may ask for them.
+- **Never share** passwords, TAC or OTP codes, or your MyTax login. This skill never needs them.
+- **Keep the Drive folder private.** Don't set it to "anyone with the link", and don't post the link.
+- **Check Claude's privacy settings**, where you can choose whether your chats are used to improve its models.
+- **Not comfortable uploading documents?** Type the amounts only.
+
+The skill tells Claude not to put IC numbers, bank account numbers or addresses into file names, the sheet or web searches. That is an instruction to an AI, not a guarantee, so check the results. This repository contains no one's personal data.
 
 ## Disclaimer
 
-Relief caps and rules change every year. The skill tries to check the official LHDN (hasil.gov.my) page each time, and says when it can't. Always confirm with LHDN or a licensed tax agent before you file, especially if you have business, rental or foreign income.
+This is a personal project shared for general information. It is **not tax, legal or financial advice**, and it is not affiliated with or endorsed by LHDN or Anthropic.
+
+- AI can make mistakes, and relief caps and rules change every year. The skill tries to check the official LHDN (hasil.gov.my) information each time, and says when it can't.
+- Check every amount against LHDN, or ask a licensed tax agent, before you file, especially if you have business, rental or foreign income.
+- You are responsible for your own tax return and for how you use this skill. It is provided as is, without any warranty.
 
 ## Files
 
